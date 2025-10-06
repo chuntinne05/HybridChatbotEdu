@@ -1,0 +1,42 @@
+{
+  "uit": {
+    "full_name": "Trường Đại học Công nghệ Thông tin - ĐHQG TPHCM",
+    "admission_methods": {
+      "hoc_ba": {
+        "name": "Xét tuyển bằng học bạ THPT",
+        "required_scores": ["Toán", "Lý", "Hóa"],
+        "calculation_formula": "scores['Toán'] + scores['Lý'] + scores['Hóa']",
+        "admission_standards": {
+          "Kỹ thuật Phần mềm": 28.5,
+          "Khoa học Máy tính": 29.0,
+          "An toàn Thông tin": 27.5,
+          "Hệ thống Thông tin": 27.0
+        }
+      },
+      "dgnl": {
+        "name": "Xét tuyển bằng điểm thi Đánh giá năng lực",
+        "required_scores": ["Điểm thi ĐGNL"],
+        "calculation_formula": "scores['Điểm thi ĐGNL']",
+        "admission_standards": {
+          "Kỹ thuật Phần mềm": 900,
+          "Khoa học Máy tính": 950,
+          "An toàn Thông tin": 880,
+          "Hệ thống Thông tin": 870
+        }
+      }
+    }
+  },
+  "bku": {
+    "full_name": "Trường Đại học Bách Khoa - ĐHQG TPHCM",
+    "admission_methods": {
+        "hoc_ba_tong_hop": {
+            "name": "Xét tuyển học bạ kết hợp nhiều tiêu chí",
+            "required_scores": ["Điểm học bạ", "Điểm thành tích"],
+            "calculation_formula": "scores['Điểm học bạ'] * 0.9 + scores['Điểm thành tích'] * 0.1",
+            "admission_standards": {
+                "Khoa học Máy tính": 85.5
+            }
+        }
+    }
+  }
+}

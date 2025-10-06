@@ -1,0 +1,58 @@
+version: "3.1"
+
+intents:
+  - start_tinh_diem_xet_tuyen
+    triggers: flow_tinh_diem_xet_tuyen
+  - hoi_diem_chuan
+  - hoi_thong_tin_chung
+
+entities:
+  - university
+  - scores
+  - admission_method
+
+slots:
+  university:
+    type: text
+    mappings:
+      - type: from_entity
+        entity: university
+  admission_method:
+    type: text
+    mappings:
+      - type: from_entity
+        entity: admission_method
+  required_scores_list:
+    type: list
+    mappings:
+      - type: custom
+  user_scores_dict:
+      type: any 
+      mappings:
+        - type: custom
+  calculated_score:
+    type: float
+    mappings:
+      - type: custom
+
+# responses:
+#   utter_free_chitchat_response:
+#     - text: "placeholder"
+#       metadata:
+#         rephrase: True
+#         rephrase_prompt: |
+#           The following is a conversation with an AI assistant built with Rasa.
+#           The assistant can help the user transfer money.
+#           The assistant is helpful, creative, clever, and very friendly.
+#           The user is making small talk, and the assistant should respond, keeping things light.
+#           Context / previous conversation with the user:
+#           {{history}}
+#           {{current_input}}
+#           Suggested AI Response:
+#   utter_insufficient_funds:
+#     - text: "You do not have enough funds to make this transaction."
+
+actions:
+  - action_validate_and_get_requirements
+  - action_calculate_and_show_score
+  - action_recommend_majors

@@ -1,0 +1,37 @@
+flows:
+  flow_tinh_diem_xet_tuyen:
+    name: "Flow tính điểm và tư vấn tuyển sinh"
+    description: "Hỏi người dùng về trường, phương thức, lấy điểm, tính toán và tư vấn ngành học."
+    steps:
+      - id: ask_university
+        type: question
+        prompt: "Chào bạn, bạn muốn tính điểm xét tuyển cho trường đại học nào?"
+        collect: university
+        
+      - id: ask_admission_method
+        type: question
+        prompt: "Bạn muốn tính điểm theo phương thức nào? (ví dụ: Xét học bạ, Điểm thi ĐGNL,...)"
+        collect: admission_method
+
+      - id: validate_and_get_requirements
+        type: action
+        action: action_validate_and_get_requirements
+
+      - id: ask_for_scores
+        type: question
+        prompt: "Vui lòng cung cấp điểm cho các môn sau: {required_scores_list}"
+        collect: user_scores_dict
+        value_from: last_user_utterance
+
+      - id: calculate_and_show_score
+        type: action
+        action: action_calculate_and_show_score
+
+      - id: ask_if_want_recommendations
+        type: question
+        prompt: "Điểm của bạn là {calculated_score}. Bạn có muốn xem các ngành có khả năng trúng tuyển không?"
+        choices:
+          - intent: affirm
+            action: action_recommend_majors
+          - intent: deny
+            prompt: "OK, tôi có thể giúp gì khác cho bạn không?"
