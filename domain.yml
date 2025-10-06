@@ -35,23 +35,6 @@ slots:
     mappings:
       - type: custom
 
-# responses:
-#   utter_free_chitchat_response:
-#     - text: "placeholder"
-#       metadata:
-#         rephrase: True
-#         rephrase_prompt: |
-#           The following is a conversation with an AI assistant built with Rasa.
-#           The assistant can help the user transfer money.
-#           The assistant is helpful, creative, clever, and very friendly.
-#           The user is making small talk, and the assistant should respond, keeping things light.
-#           Context / previous conversation with the user:
-#           {{history}}
-#           {{current_input}}
-#           Suggested AI Response:
-#   utter_insufficient_funds:
-#     - text: "You do not have enough funds to make this transaction."
-
 actions:
   - action_validate_and_get_requirements
   - action_calculate_and_show_score
